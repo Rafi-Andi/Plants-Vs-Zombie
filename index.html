@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="manifest" href="manifest.json" />
+  </head>
+  <body>
+    <div
+      id="install-banner"
+      style="
+        display: none;
+        position: fixed;
+        bottom: 20px;
+        width: 100%;
+        text-align: center;
+      "
+    >
+      <button
+        id="install-btn"
+        style="
+          padding: 10px 20px;
+          color: black;
+          background-color: rgb(0, 162, 255);
+          border: none;
+          border-radius: 5px;
+        "
+      >
+        Install Game PvZ
+      </button>
+    </div>
+    <div class="game-menu" id="menuSection">
+      <section>
+        <img src="./Sprites/General/logo.png" alt="" />
+        <input type="text" placeholder="input username" id="inputUsername" />
+        <select id="inputLevel" style="color: white">
+          <option value="1">Easy</option>
+          <option value="2">Medium</option>
+          <option value="3">Hard</option>
+        </select>
+        <div class="container-btn">
+          <button class="btn-primary" id="btnStart" disabled>Play Game</button>
+          <button class="btn-secondary" id="btnInstruction">Instruction</button>
+        </div>
+      </section>
+      <section id="instructionSection" class="hidden" style="color: white">
+        <header style="display: flex; gap: 1rem">
+          <h1>How to play game</h1>
+          <div
+            id="cancelInstruction"
+            style="
+              background-color: red;
+              padding: 10px;
+              width: fit-content;
+              color: white;
+              border-radius: 10px;
+            "
+          >
+            X
+          </div>
+        </header>
+        <ol>
+          <li>Input username</li>
+          <li>Take the sun to chose the plant card</li>
+          <li>Put a plant cards into the field to fight zombies</li>
+          <li>Dont let zombies pass throught the yard</li>
+          <li>Enjoy!</li>
+        </ol>
+      </section>
+    </div>
+    <div class="game-section hidden" id="gameSection">
+      <canvas
+        id="canvas"
+        width="1050"
+        height="625"
+        style="border: 1px solid"
+      ></canvas>
+      <div style="background-color: rgb(135, 61, 21)">
+        <h1 style="color: white">Leaderboard</h1>
+        <div class="content-leaderboard" id="contentLeaderboard"></div>
+      </div>
+    </div>
+
+    <div class="modal-content hidden" id="countdownSection">
+      <h1 style="text-align: center; font-size: 50px">1</h1>
+    </div>
+
+    <div class="modal-content hidden" id="detailSection">
+      <h1 style="text-align: center; font-size: 50px">Detail</h1>
+      <h3>Username: <span id="usernameDetail"></span></h3>
+      <h3>Time: <span id="timeDetail"></span></h3>
+      <h3>Score: <span id="scoreDetail"></span></h3>
+      <button class="btn-primary" id="closeDetail">Close</button>
+    </div>
+
+    <div class="modal-content hidden" id="pauseSection">
+      <h1>Game Paused</h1>
+      <button id="btnResumeGame">Resume Game</button>
+    </div>
+    <div class="modal-content hidden" id="gameoverSection">
+      <h1>Game Over</h1>
+      <h3>Username: <span id="usernameFinal"></span></h3>
+      <h3>Time: <span id="timeFinal"></span></h3>
+      <h3>Score: <span id="scoreFinal"></span></h3>
+      <div class="container-btn">
+        <button class="btn-primary" id="btnSaveScore">Save High Score</button>
+        <button class="btn-secondary" id="btnRestart">Restart</button>
+      </div>
+    </div>
+    <div id="countdownSection"></div>
+    <script src="./menu.js"></script>
+    <script src="./load.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
